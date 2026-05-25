@@ -16,7 +16,7 @@
 *.key
 
 # Spring Boot 민감 설정
-*.properties
+# *.properties
 
 ### Eclipse ###
 .metadata
