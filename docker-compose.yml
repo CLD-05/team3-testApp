@@ -1,0 +1,28 @@
+# ──────────────────────────────────────────────────────────
+# docker-compose.yml — testApp용 (DB 없음, 단순 구조)
+# 위치: team3-testApp/docker-compose.yml
+#
+# 사용법:
+#   cp .env.example .env
+#   docker-compose up -d
+#   curl http://localhost:8080/hello
+#   curl http://localhost:8080/actuator/health
+# ──────────────────────────────────────────────────────────
+
+services:
+  app:
+    build:
+      context: ./testApp      # mvnw, pom.xml 있는 Spring 프로젝트 루트
+      dockerfile: Dockerfile
+    container_name: testapp
+    restart: unless-stopped
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 40s
+      retries: 3
